@@ -13,7 +13,8 @@ python-docx==1.1.2
 
 # ── NLP & Named Entity Recognition ──────────────────────────────
 spacy==3.7.4
-# After install run: python -m spacy download en_core_web_sm
+# spaCy English model — installed directly via wheel (avoids broken `spacy download` on Render)
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
 
 # ── Semantic Matching (SBERT) ─────────────────────────────────────
 sentence-transformers==2.7.0
