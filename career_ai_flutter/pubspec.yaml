@@ -1,0 +1,48 @@
+name: career_ai_app
+description: CareerAI – Intelligent Skill-Gap Analysis & Career Recommendation Platform
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP client for FastAPI REST calls (file uploads, JSON)
+  dio: ^5.4.0
+
+  # PDF / DOCX file picker from device storage
+  file_picker: ^8.0.0
+
+  # Beautiful circular fit-score progress meter
+  percent_indicator: ^4.2.3
+
+  # Opens Coursera / NPTEL links in device browser
+  url_launcher: ^6.2.5
+
+  # State management (simple & clean)
+  provider: ^6.1.1
+
+  # Google fonts for clean UI typography
+  google_fonts: ^6.1.0
+
+  # Shimmer loading animation
+  shimmer: ^3.0.0
+
+  # Icons pack (Material icons extended)
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/data/

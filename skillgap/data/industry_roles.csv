@@ -1,0 +1,23 @@
+job_role,required_skills,preferred_skills,num_postings_analyzed
+AI Engineer,"Python, Artificial Intelligence, Machine Learning, Natural Language Processing, Generative Ai, Agentic Ai","Llm, Rag, Langchain, Neural Networks, Langgraph, Ai, Deep Learning, Algorithms",39
+Automation Test Engineer,"Automation Testing, Selenium, Automation, Software Testing, Java, Api Testing","Playwright, Api Automation, Java Selenium, Rest Assured, Cucumber, Selenium Testing, Typescript, Javascript",39
+Backend Developer,"Python, Rest","Javascript, Microservices, Css, Version Control, Sql, Java, Aws, Mysql",39
+Business Analyst,"Business Analysis, Business Analytics, Sql, Power Bi","Requirement Gathering, Tableau, Analysis, Documentation, Uat, Bi, Gap Analysis, Data Analysis",39
+Cloud Engineer,"Terraform, Aws","Gcp, Ci/Cd, Kubernetes, Microsoft Azure, Networking, Continuous Integration, Python, Cloud Security",40
+Computer Vision Engineer,"Computer Vision, Python, Algorithms, Video Processing, C, Version Control, Programming Languages, Image Processing","Deep Learning, Tensorflow, Opencv, Artificial Intelligence, Machine Learning, Pytorch, Computer, Process",40
+Cybersecurity Analyst,"Cyber Security, Soc","Information Security, Siem, Analytical, Network Security, Data Analysis, Arcsight, Computer Science, Research",42
+Data Analyst,"Data Analytics, Data Analysis, Power Bi, Sql, Python","Advanced Excel, Google Data Studio, Tableau, Data Management, Automation, Google Sheets, Ms Office, Large Databases",39
+Data Engineer,"Data Warehousing, Data Architecture, Data Architect, Python, Sql, Analytical Skills, Data Management, Data Validation","Healthcare, Data Engineering, Machine Learning, Scala, Etl, Amazon Redshift, Google Bigquery, Aws Redshift",40
+Data Scientist,"Machine Learning, Python, Algorithms","Artificial Intelligence, Data Science, Power Bi, Natural Language Processing, Deep Learning, Visualization Tools, Science, Sql",40
+Deep Learning Engineer,"Deep Learning, Machine Learning, Computer Vision, C++, Computer Science, Neural Networks","Python, Artificial Intelligence, Data Processing, Programming, Coding, Data Structures, Deployment, C",38
+DevOps Engineer,"Ci/Cd, Continuous Integration, Kubernetes, Terraform","Container, Orchestration, Ci Cd Pipeline, Release, Jenkins, Docker, Aws, Gcp",40
+Frontend Developer,"Css, Bootstrap","Html, Javascript, Redux, Photoshop, Web Application, Jquery, Front, Emerging Technologies",37
+Full Stack Developer,"Python, Node.Js, Css, Javascript, React.Js","Git, Angular, Ci/Cd, Development, Html, C#, Sql, Java",40
+Machine Learning Engineer,"Machine Learning, Python, Artificial Intelligence","Ai, Data Science, Natural Language Processing, Tensorflow, Numpy, Scikit-Learn, Pytorch, Data Analysis",40
+Mobile App Developer,"Mobile Application Development, Mobile Applications, Java, Design, Communication And Interpersonal Skills, Programming Languages, Application Developer","Android, Ios, Json, Javascript, Css, Hr, User Interface Designing, Android Studio",40
+NLP Engineer,"Natural Language Processing, Machine Learning, Python, Artificial Intelligence","Languages, Bert, Deep Learning, Generative Ai, Text Analytics, Ai, Process, Processing",40
+Product Manager,"Product Strategy, Product Roadmap, Management","Product Life Cycle, Project Management, Roadmap, Product Life Cycle Management, Market Research, User Stories, Product Planning, Research",40
+QA Engineer,"Automation, Manual Testing, Automation Testing, Test Cases","Quality Assurance Engineering, Performance Testing, Qa, Regression Testing, Agile, Selenium, Software Testing, Api Testing",40
+Site Reliability Engineer,"Site Reliability Engineering, Reliability, Site","Linux, Kubernetes, Automation, Reliability Engineering, Monitoring, Python, Aws, Splunk",40
+Software Engineer,"Java, Workflow","Coding, Programming, Css, C++, C, Software Development Life Cycle, Python, Software Design",40
+UI/UX Designer,"Css, Adobe Xd, Figma, Html, Javascript, Ux, Sketch, Photoshop","Ux Design, User Interface Designing, Design, Wireframing, Ui, Ui And Ux, Sketching, Ux / Ui",39
