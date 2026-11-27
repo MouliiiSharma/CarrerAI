@@ -1,34 +1,33 @@
-# CareerAI – Python Backend Requirements
+# CareerAI – Python Backend Requirements (Render-compatible)
 # Install with: pip install -r requirements.txt
 
 # ── FastAPI server ────────────────────────────────────────────────
-fastapi==0.110.3
+fastapi==0.110.3               # Last version before fastapi-cli (avoids typer conflict)
 uvicorn[standard]==0.29.0
 python-multipart==0.0.9        # required for file upload in FastAPI
+typer==0.9.4                   # pinned: spacy requires <0.10.0, fastapi 0.110.3 is compatible
 
-# ── PDF & DOCX parsing ────────────────────────────────────────────
+# ── PDF & DOCX parsing ───────────────────────────────────────────
 pdfplumber==0.11.0
 python-docx==1.1.2
 
-# ── NLP & Named Entity Recognition ────────────────────────────────
+# ── NLP & Named Entity Recognition ──────────────────────────────
 spacy==3.7.4
 # After install run: python -m spacy download en_core_web_sm
 
 # ── Semantic Matching (SBERT) ─────────────────────────────────────
 sentence-transformers==2.7.0
-torch>=2.0.0                   # required by sentence-transformers
+torch==2.1.0                   # CPU-only build pulled automatically on Linux
 numpy>=1.26.0
 
-# ── Data processing ───────────────────────────────────────────────
+# ── Data processing ─────────────────────────────────────────────
 pandas==2.2.2
 
-# ── Web scraping (existing naukri_scraper.py) ─────────────────────
-selenium==4.21.0
-webdriver-manager==4.0.1
-beautifulsoup4==4.12.3
+# ── HTTP requests (GitHub analysis, jobs) ───────────────────────
 requests==2.32.3
+beautifulsoup4==4.12.3
 
-# ── Machine Learning & Explainable AI (XAI) ──────────────────────
+# ── Machine Learning & Explainable AI (XAI) ─────────────────────
 xgboost>=2.0.0
 shap>=0.45.0
 scikit-learn>=1.4.0
@@ -45,5 +44,10 @@ neo4j>=5.18.0
 pytesseract>=0.3.10
 pillow>=10.0.0
 
-# ── Streamlit dashboard (existing) ───────────────────────────────
-streamlit==1.35.0
+# ── Gemini AI ────────────────────────────────────────────────────
+google-generativeai>=0.5.0
+
+# ── Translation (Hindi support) ──────────────────────────────────
+deep-translator>=1.11.4
+
+# NOTE: streamlit, selenium, webdriver-manager removed — not needed for FastAPI server
