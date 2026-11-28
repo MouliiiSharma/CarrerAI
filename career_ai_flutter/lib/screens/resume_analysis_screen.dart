@@ -312,8 +312,12 @@ class ResumeAnalysisScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        _infoRow(Icons.work_outline,
-                            '${result.experienceYears} ${AppStrings.of("s1_exp_yrs", lang)}'),
+                        _infoRow(
+                          Icons.work_outline,
+                          result.experienceYears <= 0.0
+                              ? 'Fresher (0 yrs exp)'
+                              : '${result.experienceYears.toStringAsFixed(result.experienceYears.truncateToDouble() == result.experienceYears ? 0 : 1)} ${AppStrings.of("s1_exp_yrs", lang)}',
+                        ),
                         _infoRow(Icons.check_circle_outline,
                             '${result.matchedSkills.length} ${AppStrings.of("s1_skills_matched", lang)}'),
                         _infoRow(Icons.cancel_outlined,

@@ -12,7 +12,7 @@ class AppStrings {
       'nav_compare': 'Compare',
 
       // App bar & Global
-      'app_title': '🎯 CareerAI Platform',
+      'app_title': '🎯 CareerAI',
       'api_key_btn': 'API Key',
       'lang_en': 'English',
       'lang_hi': 'हिंदी (Hindi)',

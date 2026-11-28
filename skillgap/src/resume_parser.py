@@ -193,21 +193,108 @@ def extract_projects(text: str) -> str:
     return " | ".join(project_lines[:6]) if project_lines else "Not found"
 
 
+INTERNSHIP_TERMS = {
+    "intern", "internship", "internships", "trainee", "traineeship",
+    "apprentice", "apprenticeship", "fellow", "fellowship",
+    "summer intern", "winter intern", "research intern", "student"
+}
+
+ACADEMIC_TERMS = {
+    "b.tech", "btech", "m.tech", "mtech", "b.e", "m.e", "bca", "mca",
+    "b.sc", "bsc", "m.sc", "msc", "bachelor", "master", "phd", "doctorate",
+    "degree", "university", "college", "institute", "school", "intermediate",
+    "high school", "cbse", "icse", "cgpa", "gpa", "percentage", "curriculum",
+    "course", "coursework"
+}
+
+
 def extract_experience_years(text: str) -> float:
-    """Look for 'X years' or 'X.Y years' mentions; fallback to date-range detection."""
-    match = re.search(r"(\d+(?:\.\d+)?)\s*\+?\s*years?", text, re.IGNORECASE)
-    if match:
-        return float(match.group(1))
+    """
+    Extracts full-time professional work experience years.
+    CRITICAL DISTINCTIONS:
+      • Internships, trainee positions, and student projects are NOT counted
+        as full-time work experience (they yield 0.0 yrs / Fresher status).
+      • Date ranges under 'EDUCATION' or containing degree/college references
+        (e.g. 2021-2024 for B.Tech) are strictly excluded.
+      • Only genuine full-time positions (e.g. Engineer, Developer, Analyst)
+        under a Work Experience / Employment section are counted.
+    """
+    # 1. Check explicit professional experience phrases (e.g., '3+ years of professional experience')
+    explicit_matches = re.finditer(
+        r"(\d+(?:\.\d+)?)\s*\+?\s*years?\s+(?:of\s+)?(?:full[- ]?time\s+|work\s+|professional\s+|industry\s+|relevant\s+)?experience",
+        text,
+        re.IGNORECASE,
+    )
+    for m in explicit_matches:
+        start = max(0, m.start() - 80)
+        end = min(len(text), m.end() + 80)
+        surrounding = text[start:end].lower()
+        if any(term in surrounding for term in ACADEMIC_TERMS):
+            continue
+        if any(term in surrounding for term in INTERNSHIP_TERMS):
+            continue
+        return float(m.group(1))
 
-    # fallback: find year ranges like "2022 - 2024" or "2022-Present"
-    years = re.findall(r"(20\d{2})\s*[-–—to]+\s*(20\d{2}|present)", text, re.IGNORECASE)
-    if years:
-        start = int(years[0][0])
-        end_raw = years[0][1].lower()
-        end = 2026 if end_raw == "present" else int(end_raw)
-        return max(0.0, round(end - start, 1))
+    # 2. Section-based date range parsing
+    lines = text.splitlines()
+    in_work_exp = False
+    total_years = 0.0
 
-    return 0.0
+    section_headings = {
+        "education": re.compile(r"^\s*(?:education|academics?|qualifications?|academic\s+background)[:\s]*$", re.I),
+        "internships": re.compile(r"^\s*(?:internships?|internship\s+experience|industrial\s+training|trainings?)[:\s]*$", re.I),
+        "work_exp": re.compile(r"^\s*(?:work\s+experience|professional\s+experience|employment(?:\s+history)?|work\s+history|experience)[:\s]*$", re.I),
+        "other": re.compile(r"^\s*(?:projects?|academic\s+projects?|personal\s+projects?|skills?|technical\s+skills?|certifications?|achievements?|publications?|leadership|activities)[:\s]*$", re.I),
+    }
+
+    current_role_is_intern = False
+
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+
+        # Section transition check
+        if section_headings["work_exp"].match(stripped):
+            in_work_exp = True
+            current_role_is_intern = False
+            continue
+        elif (
+            section_headings["education"].match(stripped)
+            or section_headings["internships"].match(stripped)
+            or section_headings["other"].match(stripped)
+        ):
+            in_work_exp = False
+            continue
+
+        if in_work_exp:
+            line_lower = stripped.lower()
+            # If line mentions intern/trainee/student, mark this sub-block as internship (do not count as exp)
+            if any(term in line_lower for term in INTERNSHIP_TERMS):
+                current_role_is_intern = True
+            elif re.search(r"\b(engineer|developer|architect|lead|analyst|manager|consultant|specialist|officer|associate)\b", line_lower):
+                if not any(term in line_lower for term in INTERNSHIP_TERMS):
+                    current_role_is_intern = False
+
+            if not current_role_is_intern:
+                # Discard academic mentions on the same line
+                if any(term in line_lower for term in ACADEMIC_TERMS):
+                    continue
+
+                date_match = re.search(
+                    r"(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(20\d{2})\s*[-–—to]+\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(20\d{2}|present)",
+                    stripped,
+                    re.I,
+                )
+                if date_match:
+                    s_yr = int(date_match.group(1))
+                    e_raw = date_match.group(2).lower()
+                    e_yr = 2026 if e_raw == "present" else int(e_raw)
+                    diff = max(0, e_yr - s_yr)
+                    if 0 < diff <= 30:
+                        total_years += diff
+
+    return round(total_years, 1)
 
 
 def extract_entities_with_spacy(text: str, skill_vocab: set) -> dict:

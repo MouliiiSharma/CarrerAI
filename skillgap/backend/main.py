@@ -236,7 +236,7 @@ def scrape_github(github_username: str = Form(...)):
 # Returns job/internship links — only unlocked when fit_score > 80%.
 # ══════════════════════════════════════════════════════════════════════════════
 @app.get("/api/jobs/unlock")
-def unlock_jobs(role: str, fit_score: float, city: Optional[str] = None):
+def unlock_jobs(role: str, fit_score: float, city: Optional[str] = None, experience_years: float = 0.0):
     """
     Returns curated job and internship discovery links for the specified role and city.
     Links are only returned when fit_score >= 80.0 (the configured threshold).
@@ -244,7 +244,7 @@ def unlock_jobs(role: str, fit_score: float, city: Optional[str] = None):
     """
     if role not in roles_df["job_role"].values:
         raise HTTPException(status_code=400, detail=f"Unknown role: {role}")
-    return get_job_opportunities(role=role, fit_score=fit_score, city=city)
+    return get_job_opportunities(role=role, fit_score=fit_score, city=city, experience_years=experience_years)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -353,6 +353,7 @@ async def analyze_resume(
             role=role,
             fit_score=fit_score_value,
             city=city,
+            experience_years=float(student_profile.get("experience_years", 0.0)),
         )
 
         # 7. Persist record to Relational Database (PostgreSQL / SQLite)

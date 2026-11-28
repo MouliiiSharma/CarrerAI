@@ -193,6 +193,7 @@ def get_job_opportunities(
     role: str,
     fit_score: float,
     city: Optional[str] = None,
+    experience_years: float = 0.0,
 ) -> Dict[str, Any]:
     """
     Returns:
@@ -231,7 +232,7 @@ def get_job_opportunities(
     city_label = city or "India"
     naukri_city_id = _NAUKRI_CITY_IDS.get(city_label, "")
 
-    jobs = _build_job_links(keywords, role, city_label, naukri_city_id)
+    jobs = _build_job_links(keywords, role, city_label, naukri_city_id, experience_years=experience_years)
     internships = _build_internship_links(keywords, role, city_label)
 
     return {
@@ -257,20 +258,31 @@ def _build_job_links(
     role: str,
     city: str,
     naukri_city_id: str,
+    experience_years: float = 0.0,
 ) -> List[Dict[str, str]]:
-    """Builds curated job search URLs for the top Indian hiring platforms."""
+    """Builds curated job search URLs tailored to candidate experience."""
     links = []
 
     # ── LinkedIn Jobs ──────────────────────────────────────────────────────────
     linkedin_kw = quote_plus(keywords["linkedin"])
     linkedin_loc = quote_plus(f"{city}, India" if city != "India" else "India")
-    links.append({
-        "platform": "LinkedIn Jobs",
-        "title": f"{role} Jobs – {city}",
-        "url": (
+    if experience_years <= 1.0:
+        linkedin_url = (
+            f"https://www.linkedin.com/jobs/search/"
+            f"?keywords={linkedin_kw}&location={linkedin_loc}&f_TPR=r604800&f_E=1,2"
+        )
+        linkedin_title = f"{role} Entry-Level & Fresher Jobs – {city}"
+    else:
+        linkedin_url = (
             f"https://www.linkedin.com/jobs/search/"
             f"?keywords={linkedin_kw}&location={linkedin_loc}&f_TPR=r604800"
-        ),
+        )
+        linkedin_title = f"{role} Jobs – {city}"
+
+    links.append({
+        "platform": "LinkedIn Jobs",
+        "title": linkedin_title,
+        "url": linkedin_url,
         "type": "job",
         "logo": "https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg",
     })
@@ -278,25 +290,38 @@ def _build_job_links(
     # ── Naukri ─────────────────────────────────────────────────────────────────
     naukri_kw = keywords["naukri"]
     naukri_city_part = f"-in-{naukri_city_id}" if naukri_city_id else ""
-    links.append({
-        "platform": "Naukri.com",
-        "title": f"{role} Jobs on Naukri – {city}",
-        "url": (
-            f"https://www.naukri.com/{naukri_kw.replace('+', '-')}-jobs{naukri_city_part}"
-        ),
-        "type": "job",
-        "logo": "https://static.naukimg.com/s/4/100/i/naukri_Logo.png",
-    })
+    if experience_years <= 1.0:
+        links.append({
+            "platform": "Naukri.com",
+            "title": f"{role} Entry-Level / Fresher Jobs on Naukri – {city}",
+            "url": f"https://www.naukri.com/{naukri_kw.replace('+', '-')}-jobs{naukri_city_part}?experience=0",
+            "type": "job",
+            "logo": "https://static.naukimg.com/s/4/100/i/naukri_Logo.png",
+        })
+    else:
+        exp_int = int(experience_years)
+        links.append({
+            "platform": "Naukri.com",
+            "title": f"{role} Jobs ({exp_int} Yrs Exp) on Naukri – {city}",
+            "url": f"https://www.naukri.com/{naukri_kw.replace('+', '-')}-jobs{naukri_city_part}?experience={exp_int}",
+            "type": "job",
+            "logo": "https://static.naukimg.com/s/4/100/i/naukri_Logo.png",
+        })
 
     # ── Indeed India ───────────────────────────────────────────────────────────
     indeed_kw = quote_plus(keywords["indeed"])
     indeed_loc = quote_plus(city if city != "India" else "India")
+    if experience_years <= 1.0:
+        indeed_url = f"https://in.indeed.com/jobs?q={indeed_kw}+fresher&l={indeed_loc}&explvl=entry_level"
+        indeed_title = f"{role} Fresher / Entry-Level on Indeed – {city}"
+    else:
+        indeed_url = f"https://in.indeed.com/jobs?q={indeed_kw}&l={indeed_loc}"
+        indeed_title = f"{role} on Indeed – {city}"
+
     links.append({
         "platform": "Indeed India",
-        "title": f"{role} on Indeed – {city}",
-        "url": (
-            f"https://in.indeed.com/jobs?q={indeed_kw}&l={indeed_loc}"
-        ),
+        "title": indeed_title,
+        "url": indeed_url,
         "type": "job",
         "logo": "https://www.indeed.com/images/homepage/logosHomepage/logo-indeed@2x.png",
     })
